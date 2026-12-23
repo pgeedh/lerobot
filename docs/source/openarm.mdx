@@ -230,6 +230,8 @@ lerobot-record \
 | `position_kp`         | Per-joint | Position control proportional gains                        |
 | `position_kd`         | Per-joint | Position control derivative gains                          |
 
+Set `side` for normal use. Without it, and without your own `joint_limits`, every joint is limited to a few degrees and the arm barely moves.
+
 ### Leader Configuration
 
 | Parameter          | Default   | Description                         |

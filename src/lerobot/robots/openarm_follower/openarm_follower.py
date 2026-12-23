@@ -78,9 +78,11 @@ class OpenArmFollower(Robot):
                 raise ValueError(
                     "config.side must be either 'left', 'right' (for default values) or 'None' (for CLI values)"
                 )
-        else:
-            logger.info(
-                "Set config.side to either 'left' or 'right' to use pre-configured values for joint limits."
+        elif config.joint_limits == OpenArmFollowerConfig(port=config.port).joint_limits:
+            logger.warning(
+                f"No `side` set for the arm on {config.port}, so every joint is limited to a few degrees and "
+                "the arm will barely move. Set `side` to 'left' or 'right' (e.g. `--robot.side=right`), or "
+                "set your own `joint_limits`."
             )
         logger.info(f"Values used for joint limits: {config.joint_limits}.")
 
